@@ -1,26 +1,62 @@
-name: Test Coverage
+name: Full Test
 
 on:
   push:
-    branches:
-      - main
+  workflow_dispatch:
+  pull_request:
+    types: [assigned, opened, synchronize, reopened]
 
 env:
   UV_NO_SYNC: "true"
 
+    steps:
+
 jobs:
-  test_coverage:
+  uv-example:
+    name: python
     runs-on: ubuntu-latest
 
+    steps:
+
+      - uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          version: '0.13.9'
+          enable-cache: true
+      - name: Install core
+        run: uv pip install --system "Django${{ matrix.django-version }}" "pydantic<3"
+      - name: Install tests
+        run: uv pip install --system pytest pytest-asyncio pytest-django psycopg2-binary
+
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the project
+        run: uv sync --locked --all-extras --dev
+      - name: Run tests
+        # For example, usings `pytest`
+        run: uv run pytest tests
+
+
+  codestyle:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - name: Set up uv
         uses: astral-sh/setup-uv@v10.3.3
         with:
           version: '0.13.9'
-          python-version: '3.12'  
+          python-version: '3.12'
           enable-cache: true
       - name: Install Dependencies
         run: uv sync --locked --no-default-groups --group test
-      - name: Test
-        run: uv run pytest --cov=ninja --cov-report=xml tests
+      - name: Ruff format
+        run: uv run ruff format --check ninja tests
+      - name: Ruff lint
+        run: uv run ruff check ninja tests
+      - name: mypy
+        run: uv run mypy ninja test_api.py

@@ -1,0 +1,23 @@
+[project]
+name = "ninja-simple"
+version = "0.1.0"
+description = "A tiny single-file Django Ninja app"
+requires-python = ">=3.10"
+dependencies = [
+    "django>=5.0",
+    "django-ninja>=1.4",
+]
+
+[dependency-groups]
+test = ["pytest"]
+lint = ["ruff"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
