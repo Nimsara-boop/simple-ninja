@@ -10,7 +10,6 @@ env:
   UV_NO_SYNC: "true"
 
 jobs:
-  name: python
   runs-on: ubuntu-latest
   strategy:
     matrix:
