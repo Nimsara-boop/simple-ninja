@@ -9,8 +9,6 @@ on:
 env:
   UV_NO_SYNC: "true"
 
-    steps:
-
 jobs:
   uv-example:
     name: python
