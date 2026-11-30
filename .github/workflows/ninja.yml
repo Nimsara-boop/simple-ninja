@@ -3,7 +3,7 @@ name: Test Coverage
 on:
   push:
     branches:
-      - master
+      - main
 
 env:
   UV_NO_SYNC: "true"
