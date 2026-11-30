@@ -10,14 +10,15 @@ env:
   UV_NO_SYNC: "true"
 
 jobs:
-  name: python
-  runs-on: ubuntu-latest
-  strategy:
-    matrix:
-      python-version:
-        - "3.10"
-        - "3.11"
-        - "3.12"
+  build:
+    name: UV Continuous Integration
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version:
+          - "3.10"
+          - "3.11"
+          - "3.12"
 
     steps:
       - uses: actions/checkout@v7
