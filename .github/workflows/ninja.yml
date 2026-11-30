@@ -54,6 +54,6 @@ jobs:
           enable-cache: true
       - name: Run tests
         # For example, usings `pytest`
-        run: uv run mypy ninja test/test_api.py
+        run: uv run pytest tests/test_api.py
 
 
