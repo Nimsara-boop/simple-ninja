@@ -23,10 +23,10 @@ jobs:
           enable-cache: true
       - name: Install Dependencies
         run: uv sync --locked --no-default-groups --group lint
-      - name: Ruff format
-        run: uv run ruff format --check ninja .
+      - name: Ruff format  
+        run: uv run ruff format --check .
       - name: Ruff lint
-        run: uv run ruff check ninja .
+        run: uv run ruff check .
       - name: tests
         run: uv run mypy ninja test_api.py
 
