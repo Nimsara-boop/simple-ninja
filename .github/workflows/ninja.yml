@@ -10,7 +10,7 @@ env:
 jobs:
 
 # Linting, taken frm the Django Ninja CI workflow
-  Do the Linting:
+  DoTheLinting:
     name: Syntazt checks
     runs-on: ubuntu-latest
     steps:
@@ -31,7 +31,7 @@ jobs:
         run: uv run mypy ninja test_api.py
 
 # Testing, taken from the UV docs
-  Do the Application Tests:
+  DoTheApplicationTests:
     name: UV Continuous Integration
     runs-on: ubuntu-latest
     strategy:
