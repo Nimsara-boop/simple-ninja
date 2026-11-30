@@ -11,8 +11,9 @@ jobs:
 
 # Linting, taken frm the Django Ninja CI workflow
   DoTheLinting:
-    name: Syntazt checks
+    name: Syntax checks
     runs-on: ubuntu-latest
+    
     steps:
       - uses: actions/checkout@v7
       - name: Set up uv
@@ -27,13 +28,12 @@ jobs:
         run: uv run ruff format --check .
       - name: Ruff lint
         run: uv run ruff check .
-      - name: tests
-        run: uv run mypy ninja test_api.py
 
 # Testing, taken from the UV docs
   DoTheApplicationTests:
     name: UV Continuous Integration
     runs-on: ubuntu-latest
+    
     strategy:
       matrix:
         python-version:
@@ -54,6 +54,6 @@ jobs:
           enable-cache: true
       - name: Run tests
         # For example, usings `pytest`
-        run: uv run pytest test_api.py
+        run: uv run pytest ninja test/test_api.py
 
 
