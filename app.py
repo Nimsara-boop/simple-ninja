@@ -11,6 +11,7 @@ Then open:
     http://127.0.0.1:8000/api/docs   (interactive docs, try the endpoints here)
     http://127.0.0.1:8000/api/books  (list of books)
 """
+
 import sys
 
 from django.conf import settings
