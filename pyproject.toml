@@ -9,7 +9,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-pytest
+test= ["pytest"]
 lint = ["ruff"]
 
 [tool.pytest.ini_options]
