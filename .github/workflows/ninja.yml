@@ -3,10 +3,7 @@ name: Full Test
 on:
   push:
     branches: ["main"]
-
-env:
-  UV_NO_SYNC: "true"
-
+    
 jobs:
 
 # Linting, taken frm the Django Ninja CI workflow
@@ -54,6 +51,6 @@ jobs:
           enable-cache: true
       - name: Run tests
         # For example, usings `pytest`
-        run: uv run test tests/test_api.py
+        run: uv run pytest tests/test_api.py
 
 
