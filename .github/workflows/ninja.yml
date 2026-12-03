@@ -52,7 +52,7 @@ jobs:
       - name: Install Playwright browsers
         run: uv run playwright install --with-deps chromium
       - name: Run Playwright tests
-        run: uv run playwright tests/play.js
+        run: uv run playwright test
       - name: Run tests
         # For example, usings `pytest`
         run: uv run --group test pytest tests
