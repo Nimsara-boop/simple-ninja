@@ -52,8 +52,16 @@ jobs:
         with:
           version: '0.13.9'
           enable-cache: true
+      - name: Ensure browsers are installed
+        run: python -m playwright install --with-deps
+      - name: Run your tests
+        run: pytest --tracing=retain-on-failure
       - name: Run tests
-        # For example, usings `pytest`
+        # For example, usings `pytest' 
         run: uv run test tests/test_api.py
-
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-traces
+          path: test-results/
 
