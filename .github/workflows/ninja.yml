@@ -53,9 +53,9 @@ jobs:
           version: '0.13.9'
           enable-cache: true
       - name: Install dependencies
-        run: uv sync --locked --all-groups
+        run: uv sync --locked --all-groupss
       - name: Ensure browsers are installed
-        run: python -m playwright install --with-deps
+        run: uv run --locked python -m playwright install --with-deps chromium
       - name: Run your tests
         run: pytest --tracing=retain-on-failure
       - name: Run tests
