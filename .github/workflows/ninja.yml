@@ -49,8 +49,10 @@ jobs:
         with:
           version: '0.13.9'
           enable-cache: true
+      - name: Install Playwright browsers
+        run: uv run playwright install --with-deps chromium
       - name: Run tests
         # For example, usings `pytest`
-        run: uv run --group test pytest tests/test_api.py
+        run: uv run --group test pytest tests
 
 
