@@ -56,11 +56,10 @@ jobs:
         run: uv sync --locked --all-groups
       - name: Ensure browsers are installed
         run: uv run --locked python -m playwright install --with-deps chromium
-      - name: Run your tests
-        run: pytest --tracing=retain-on-failure
+
       - name: Run tests
         # For example, usings `pytest' 
-        run: uv run test tests/test_api.py
+        run: uv run test tests
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
